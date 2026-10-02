@@ -5,3 +5,9 @@ predict-*
 *.jpg
 *.mp4
 *.avi
+tmp/*.json
+
+__pychache__
+
+.*pyc
+__pycache__/*
