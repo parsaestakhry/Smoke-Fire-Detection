@@ -6,7 +6,7 @@ model = YOLO("best.pt")
 
 
 results = model.predict(
-    source="wildfire-2.jpg", conf=0.2, save=True, project=os.getcwd(), name="exp"
+    source="wildfire-2.jpg", conf=0.2, save=True, project=os.getcwd(), 
 )
 
 # results_video = model.predict(
