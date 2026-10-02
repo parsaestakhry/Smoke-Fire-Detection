@@ -91,3 +91,11 @@ def video(job: str):
     if not os.path.exists(path):
         raise HTTPException(404, "job not found")
     return FileResponse(path, media_type="video/mp4")
+
+
+@app.get("/summary/{job}")
+def summary(job: str):
+    path = f"tmp/{job}_summary.json"
+    if not os.path.exists(path):
+        raise HTTPException(404, "job not found")
+    return FileResponse(path, media_type="application/json")
