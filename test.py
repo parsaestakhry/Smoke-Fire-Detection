@@ -7,7 +7,7 @@ r = m.predict(
     "test.mp4",
     imgsz=640,
     conf=0.05,
-    half=False,
+    quantize=32,
     device=0,
     max_det=50,
     stream=False,

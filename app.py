@@ -76,7 +76,7 @@ def predict(file: UploadFile = File(...)):
         nonlocal frame_count
         to_infer = [f for f, run in pending if run]
         preds = iter(
-            model(to_infer, imgsz=IMGSZ, half=True, device=0, verbose=False)
+            model(to_infer, imgsz=IMGSZ, quantize=16, device=0, verbose=False)
             if to_infer
             else []
         )
