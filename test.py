@@ -14,3 +14,4 @@ r = m.predict(
     verbose=True,
 )
 print(sum(len(x.boxes) for x in r), "total detections")  # type: ignore
+    

@@ -118,6 +118,26 @@ def predict(file: UploadFile = File(...)):
     cap.release()
     writer.release()
 
+    final = f"tmp/{job}_final.mp4"
+    subprocess.run(
+        [
+            FFMPEG,
+            "-y",
+            "-i",
+            raw,
+            "-vcodec",
+            "libx264",
+            "-preset",
+            "ultrafast",
+            "-pix_fmt",
+            "yuv420p",
+            final,
+        ],
+        check=True,
+        capture_output=True,
+    )
+    os.remove(raw)
+
     summary = build_summary(stats, frame_count)
 
     with open(f"tmp/{job}_summary.json", "w") as f:
@@ -131,6 +151,8 @@ def predict(file: UploadFile = File(...)):
             "frames": frame_count,
             "top_class": summary["top_class"],
             "overall_accuracy": summary["overall_confidence"],
+            "summary_url": f"/summary/{job}",
+            "video_url": f"/video/{job}",
         },
         headers={
             "X-Job-Id": job,
@@ -174,7 +196,7 @@ def video(job: str):
             capture_output=True,
         )
         os.remove(raw)
-    return FileResponse(final, media_type="video/mp4")
+    return FileResponse(final, media_type="video/mp4", filename=f"{job}_annotated.mp4")
 
 
 _metrics = None
@@ -192,4 +214,3 @@ def metrics():
             "mAP50_95": round(float(m.box.map), 3),
         }
     return _metrics
-    
