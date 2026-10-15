@@ -1,13 +1,3 @@
-train-4
-predict
-predict
-predict-*
-*.jpg
-*.mp4
-*.avi
-tmp/*.json
-
-__pychache__
-
-.*pyc
-__pycache__/*
+# Created by venv; see https://docs.python.org/3/library/venv.html
+*
+.venv
